@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智学教研与学情分析平台</title>
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --panel: #ffffff;
+      --panel-soft: #f8fafc;
+      --line: #d7e0ea;
+      --text: #122033;
+      --muted: #5f7388;
+      --accent: #0f766e;
+      --accent-soft: #d6f0ec;
+      --orange: #f59e0b;
+      --orange-soft: #fff4db;
+      --blue: #2563eb;
+      --blue-soft: #e3eeff;
+      --red: #dc2626;
+      --green: #16a34a;
+      --shadow: 0 14px 30px rgba(24, 39, 75, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f6f9fc 0%, #e9eff6 100%);
+      color: var(--text);
+    }
+
+    .frame {
+      width: 1440px;
+      min-height: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      background: var(--bg);
+    }
+
+    .sidebar {
+      background: #132536;
+      color: #f4f7fb;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #22c55e 0%, #0ea5e9 100%);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 0;
+      color: rgba(244, 247, 251, 0.72);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .nav-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-title {
+      font-size: 12px;
+      color: rgba(244, 247, 251, 0.54);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-item {
+      padding: 12px 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #e9f0f7;
+      background: transparent;
+    }
+
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(244, 247, 251, 0.88);
+    }
+
+    .main {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .heading h2 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .button {
+      padding: 11px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(215, 224, 234, 0.75);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .value {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .trend-up {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .trend-warn {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .panel-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .bars {
+      display: grid;
+      gap: 14px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 90px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .bar-fill.a { width: 78%; background: linear-gradient(90deg, #14b8a6, #0f766e); }
+    .bar-fill.b { width: 63%; background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+    .bar-fill.c { width: 56%; background: linear-gradient(90deg, #f59e0b, #d97706); }
+    .bar-fill.d { width: 41%; background: linear-gradient(90deg, #ef4444, #b91c1c); }
+
+    .tasks {
+      display: grid;
+      gap: 12px;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-soft);
+    }
+
+    .task strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .task p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .pill {
+      height: fit-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill.orange {
+      background: var(--orange-soft);
+      color: #9a6700;
+    }
+
+    .pill.blue {
+      background: var(--blue-soft);
+      color: #1d4ed8;
+    }
+
+    .pill.green {
+      background: #e2f8e9;
+      color: #166534;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .ai-workflow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .workflow-card {
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      min-height: 142px;
+    }
+
+    .workflow-card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .workflow-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .workflow-meta {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .score-bad {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .score-mid {
+      color: #a16207;
+      font-weight: 600;
+    }
+
+    .score-good {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">智</div>
+        <h1>智学教研与学情分析平台</h1>
+        <p>机构试点版 · 八年级数学 · 教师端后台</p>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-title">总览</div>
+        <div class="nav-item active"><span>工作台</span><span class="nav-badge">Today</span></div>
+        <div class="nav-item"><span>班级学情</span><span class="nav-badge">4</span></div>
+        <div class="nav-item"><span>作业讲评</span><span class="nav-badge">12</span></div>
+        <div class="nav-item"><span>教案中心</span><span class="nav-badge">New</span></div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-title">AI 工作流</div>
+        <div class="nav-item"><span>章节教案生成</span><span class="nav-badge">8</span></div>
+        <div class="nav-item"><span>错题归因分析</span><span class="nav-badge">3</span></div>
+        <div class="nav-item"><span>班级周报生成</span><span class="nav-badge">2</span></div>
+        <div class="nav-item"><span>家校反馈摘要</span><span class="nav-badge">6</span></div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-title">试点管理</div>
+        <div class="nav-item"><span>试点学校</span><span class="nav-badge">2</span></div>
+        <div class="nav-item"><span>教师账号</span><span class="nav-badge">7</span></div>
+        <div class="nav-item"><span>调用监控</span><span class="nav-badge">Live</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="heading">
+          <h2>机构试点工作台</h2>
+          <p>当前试点覆盖 2 所校区，7 名数学教师，4 个八年级班级。系统已接入教案生成、作业讲评和学情周报工作流。</p>
+        </div>
+        <div class="toolbar">
+          <div class="chip">试点周期：2026.05 - 2026.06</div>
+          <div class="chip">模型状态：MiMo 联调中</div>
+          <div class="button">新建 AI 讲评任务</div>
+        </div>
+      </div>
+
+      <section class="stats">
+        <div class="card stat-card">
+          <div class="label">本周教师活跃数</div>
+          <div class="value">7 / 7</div>
+          <div class="subtle"><span class="trend-up">+2</span> 较上周增加，试点教师已全量参与。</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">已生成教学文档</div>
+          <div class="value">126</div>
+          <div class="subtle">包含教案 32 份、讲评稿 58 份、学情周报 36 份。</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">待复核 AI 输出</div>
+          <div class="value">18</div>
+          <div class="subtle"><span class="trend-warn">8 份优先</span> 涉及单元测验讲评和分层辅导建议。</div>
+        </div>
+        <div class="card stat-card">
+          <div class="label">本周调用 Credits</div>
+          <div class="value">2.8 亿</div>
+          <div class="subtle">主要用于批量讲评、报告生成和自动化回归评测。</div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="card panel">
+          <div class="panel-header">
+            <h3>班级知识点掌握趋势</h3>
+            <span>八年级数学 · 最近 7 天</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row">
+              <span>一次函数图像</span>
+              <div class="bar-track"><div class="bar-fill a"></div></div>
+              <span>掌握率 78%</span>
+            </div>
+            <div class="bar-row">
+              <span>待定系数法</span>
+              <div class="bar-track"><div class="bar-fill b"></div></div>
+              <span>掌握率 63%</span>
+            </div>
+            <div class="bar-row">
+              <span>实际问题建模</span>
+              <div class="bar-track"><div class="bar-fill c"></div></div>
+              <span>掌握率 56%</span>
+            </div>
+            <div class="bar-row">
+              <span>综合提升题</span>
+              <div class="bar-track"><div class="bar-fill d"></div></div>
+              <span>掌握率 41%</span>
+            </div>
+          </div>
+          <div class="footer-note">
+            <span>系统建议：优先生成“待定系数法错因讲评”和“综合提升题分层辅导”。</span>
+            <span>更新时间 09:40</span>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-header">
+            <h3>待处理任务</h3>
+            <span>机构试点队列</span>
+          </div>
+          <div class="tasks">
+            <div class="task">
+              <div>
+                <strong>八年级 2 班单元测验讲评</strong>
+                <p>已导入 42 份答题结果，待生成分层讲评稿和家校反馈摘要。</p>
+              </div>
+              <div class="pill orange">高优先</div>
+            </div>
+            <div class="task">
+              <div>
+                <strong>《一次函数》教案复核</strong>
+                <p>AI 初稿已完成，待教研组长确认课堂活动设计和板书结构。</p>
+              </div>
+              <div class="pill blue">待审阅</div>
+            </div>
+            <div class="task">
+              <div>
+                <strong>班级学情周报生成</strong>
+                <p>4 个试点班级本周作业与测验数据已汇总，可批量输出周报。</p>
+              </div>
+              <div class="pill green">可生成</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="card panel">
+          <div class="panel-header">
+            <h3>AI 工作流状态</h3>
+            <span>核心试点场景</span>
+          </div>
+          <div class="ai-workflow">
+            <div class="workflow-card">
+              <h4>教案生成</h4>
+              <p>输入教材章节、目标层次和班级画像，输出 40 分钟教学方案、板书建议和分层练习。</p>
+              <div class="workflow-meta">本周完成 32 份</div>
+            </div>
+            <div class="workflow-card">
+              <h4>作业讲评</h4>
+              <p>根据错误分布、知识点标签和典型错因，输出课堂讲评稿、提问链路和补救练习。</p>
+              <div class="workflow-meta">本周完成 58 份</div>
+            </div>
+            <div class="workflow-card">
+              <h4>学情周报</h4>
+              <p>聚合作业、测验和课堂观察数据，输出班级趋势、风险学生名单和下周教学建议。</p>
+              <div class="workflow-meta">本周完成 36 份</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-header">
+            <h3>试点班级概览</h3>
+            <span>八年级数学</span>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>班级</th>
+                <th>平均分</th>
+                <th>薄弱点</th>
+                <th>AI 建议</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>八年级 1 班</td>
+                <td class="score-good">82.4</td>
+                <td>实际建模</td>
+                <td>提升应用题训练</td>
+              </tr>
+              <tr>
+                <td>八年级 2 班</td>
+                <td class="score-mid">74.8</td>
+                <td>待定系数法</td>
+                <td>先讲错因再做例题</td>
+              </tr>
+              <tr>
+                <td>八年级 3 班</td>
+                <td class="score-mid">71.6</td>
+                <td>图像判读</td>
+                <td>增加图像对应训练</td>
+              </tr>
+              <tr>
+                <td>八年级 4 班</td>
+                <td class="score-bad">66.9</td>
+                <td>综合提升题</td>
+                <td>安排分层辅导</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
